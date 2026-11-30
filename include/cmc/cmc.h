@@ -953,6 +953,11 @@ typedef struct{
 	int T_MAX_COUNT;
 #define PARAMDOC_MAX_WCLOCK_TIME "maximum wall clock time (seconds)"
 /**
+* @brief number of timesteps to check for CMC_STOP file
+*/
+	int CMC_STOP;
+#define PARAMDOC_CMC_STOP "number of timesteps to check for CMC_STOP file"
+/**
 * @brief maximum wall clock time (seconds)
 */
 	int MAX_WCLOCK_TIME;
@@ -1859,7 +1864,7 @@ double potential_serial(double r);
 double fastpotential(double r, long kmin, long kmax);
 long potential_calculate(void);
 long potential_calculate2(void);
-MPI_Comm inv_comm_create();
+MPI_Comm inv_comm_create(int procs, MPI_Comm old_comm);
 
 /* Bharath: Timing Functions */ 
 double timeStartSimple();

@@ -17,6 +17,8 @@
 #include "hdf5.h"
 #include "hdf5_hl.h"
 
+extern int CMC_STOP_COUNTER;
+
 /**
 * @brief a fast square function
 *
@@ -590,6 +592,18 @@ long CheckStop() {
 		print_2Dsnapshot();
 		diaprintf("Galactic Dynamical Friction Timescale reached... Terminating.\n");
 		return (1);
+	}
+
+	// check if CMC_STOP file is present
+	if (CMC_STOP_COUNTER != -1) {
+		if (--CMC_STOP_COUNTER == 0) {
+			if (access("CMC_STOP", F_OK) == 0) {
+//				remove("CMC_STOP");
+				diaprintf("CMC_STOP file present. Closing gently...\n");
+				return (1);
+			}
+			CMC_STOP_COUNTER = CMC_STOP;
+		}
 	}
 
 	return (0); /* NOT stopping time yet */
