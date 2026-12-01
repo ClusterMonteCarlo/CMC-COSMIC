@@ -1603,8 +1603,7 @@ void binint_log_morecollision(const char interaction_type[], long remnant_id,
 * @param vcm[4] ?
 * @param rng gsl rng
 */
-void binint_do(long k, long kp, double rperi, double w[4], double W, double rcm, double vcm[4], gsl_rng *rng)
-{
+void binint_do(long k, long kp, double rperi, double w[4], double W, double rcm, double vcm[4], gsl_rng *rng) {
 	int i, j, isbinsingle=0, isbinbin=0, sid=-1, bid=-1, istriple, bi, nmerged;
 	long ksin=-1, kbin=-1, jbin, jbinp, knew, knewp=-1, oldk, knewt;
 	double t, bmax, wp, wx[4], wy[4], wz[4], vnew[4], alpha, BEi, BEf=0.0, eta_in=-1., eta_out=-1., ave_local_mass, sigma_local;
@@ -2088,12 +2087,13 @@ void binint_do(long k, long kp, double rperi, double w[4], double W, double rcm,
 					}
 					
 
-					if (WRITE_MORECOLL_INFO  && hier.obj[i]->obj[0]->ncoll == 2){
+					if (WRITE_MORECOLL_INFO && hier.obj[i]->obj[0]->ncoll == 2) {
 						/* EGP: Creating a file with additional collision information */
 						binint_log_morecollision(isbinbin?"binary-binary":"binary-single", binary[star[knew].binind].id1,
 			  			binary[star[knew].binind].m1, binary[star[knew].binind].rad1, binary[star[knew].binind].bse_kw[0], 							
 						binary[star[knew].binind].bse_massc[0],	binary[star[knew].binind].bse_radc[0],
-			  			*(hier.obj[i]->obj[0]),k,kp, W, rperi);}
+			  			*(hier.obj[i]->obj[0]),k,kp, W, rperi);
+					}
 
 				}
 				if (hier.obj[i]->obj[1]->ncoll == 1) {
@@ -2176,12 +2176,13 @@ void binint_do(long k, long kp, double rperi, double w[4], double W, double rcm,
 								knew, star[knew].binind, binary[star[knew].binind].bse_kw[0],
 								binary[star[knew].binind].bse_kw[1]);
 
-					if (WRITE_MORECOLL_INFO  && hier.obj[i]->obj[1]->ncoll == 2){
+					if (WRITE_MORECOLL_INFO  && hier.obj[i]->obj[1]->ncoll == 2) {
 						/* EGP: Creating a file with additional collision information */
 						binint_log_morecollision(isbinbin?"binary-binary":"binary-single", binary[star[knew].binind].id2,
 			  			binary[star[knew].binind].m2, binary[star[knew].binind].rad2, binary[star[knew].binind].bse_kw[1], 							
 						binary[star[knew].binind].bse_massc[1], binary[star[knew].binind].bse_radc[1], 
-			  			*(hier.obj[i]->obj[1]),k,kp, W, rperi);}
+			  			*(hier.obj[i]->obj[1]),k,kp, W, rperi);
+					}
 				}
 				
 				star_m[get_global_idx(knew)] = binary[star[knew].binind].m1 + binary[star[knew].binind].m2;
@@ -2282,20 +2283,12 @@ void binint_do(long k, long kp, double rperi, double w[4], double W, double rcm,
 						star[knewp].id, star_m[get_global_idx(knewp)],
 						star_r[get_global_idx(knewp)],
 						*(hier.obj[i]->obj[sid]), k, kp, star[knewp].se_k);
-						if (WRITE_MORECOLL_INFO  && hier.obj[i]->obj[sid]->ncoll == 2){
-							/*Elena: Creating a file with additional collision information */
-							binint_log_morecollision(isbinbin?"binary-binary":"binary-single", star[knewp].id,
-							star_m[get_global_idx(knewp)], star[knewp].rad, star[knewp].se_k, star[knewp].se_mc, 
-							star[knewp].se_menv, star[knewp].se_rc,star[knewp].se_renv,*(hier.obj[i]->obj[sid]),k,kp, W, rperi);
-						}	
-					}
-
 					if (WRITE_MORECOLL_INFO  && hier.obj[i]->obj[sid]->ncoll == 2){
 						/* EGP: Creating a file with additional collision information */
 						binint_log_morecollision(isbinbin?"binary-binary":"binary-single", star[knewp].id,
 			  			star_m[get_global_idx(knewp)], star[knewp].rad, star[knewp].se_k, star[knewp].se_mc, 
-			  			star[knewp].se_rc,*(hier.obj[i]->obj[sid]),k,kp, W, rperi);}	
-		
+			  			star[knewp].se_rc,*(hier.obj[i]->obj[sid]),k,kp, W, rperi);
+					}	
 				}
 				/* radius */
 				star[knewp].rad = star[knewp].se_radius * RSUN / units.l;
@@ -2393,7 +2386,8 @@ void binint_do(long k, long kp, double rperi, double w[4], double W, double rcm,
 			  			binary[star[knew].binind].m1, binary[star[knew].binind].rad1, 
 			  			binary[star[knew].binind].bse_kw[0], 
 			  			binary[star[knew].binind].bse_massc[0], binary[star[knew].binind].bse_radc[0],
-			  			*(hier.obj[i]->obj[bid]->obj[0]),k,kp, W, rperi);}
+			  			*(hier.obj[i]->obj[bid]->obj[0]),k,kp, W, rperi);
+					}
 			  				
 				}
 
@@ -2470,7 +2464,8 @@ void binint_do(long k, long kp, double rperi, double w[4], double W, double rcm,
 						binary[star[knew].binind].id2, binary[star[knew].binind].m2,
 			  			binary[star[knew].binind].rad2, binary[star[knew].binind].bse_kw[1],
 			  			binary[star[knew].binind].bse_massc[1], binary[star[knew].binind].bse_radc[1],
-			  			*(hier.obj[i]->obj[bid]->obj[1]),k,kp, W, rperi);}	
+			  			*(hier.obj[i]->obj[bid]->obj[1]),k,kp, W, rperi);
+					}	
 						
 				}
 				star_m[get_global_idx(knew)] = binary[star[knew].binind].m1 + binary[star[knew].binind].m2;
