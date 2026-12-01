@@ -1207,11 +1207,66 @@ typedef struct{
 * @brief windflag sets which wind prescription to use (0=BSE, 1=StarTrack, 2=Vink, 3=Vink+LBV for all stars; the LBV prescription is set by LBV_flag).
 */
 	int BSE_WINDFLAG;
-#define PARAMDOC_BSE_LBV_FLAG "LBV_flag sets the LBV-like mass loss for stars beyond the Humphreys-Davidson limit (0=none, 1=Hurley+2000, 2=StarTrack/Belczynski+08; 2 reproduces windflag=3 behavior of COSMIC < v3.7.2)."
+#define PARAMDOC_BSE_LBV_FLAG "LBV_flag sets the LBV-like mass loss for stars beyond the Humphreys-Davidson limit (0=none, 1=Hurley+2000, 2=StarTrack/Belczynski+10, 3=StarTrack/Belczynski+10 replacing the other winds instead of adding to them; 3 reproduces windflag=3 behavior of COSMIC < v3.7.2)."
 /**
-* @brief LBV_flag sets the LBV-like mass loss (0=none, 1=Hurley+2000, 2=StarTrack/Belczynski+08).
+* @brief LBV_flag sets the LBV-like mass loss (0=none, 1=Hurley+2000, 2=StarTrack/Belczynski+10, 3=StarTrack/Belczynski+10 replacing the other winds).
 */
 	int BSE_LBV_FLAG;
+#define PARAMDOC_BSE_MALTSEV_MODE "maltsev_mode sets how the Maltsev+2025 remnant fits are extrapolated in metallicity (0=full range, 1=boundary values outside Z/Zsun=[1/50,1], 2=boundary values outside [1/10,1]); only for remnantflag=6."
+/**
+* @brief maltsev_mode sets how the Maltsev+2025 remnant fits are extrapolated in metallicity (0=full range, 1=boundary values outside Z/Zsun=[1/50,1], 2=boundary values outside [1/10,1]); only for remnantflag=6.
+*/
+	int BSE_MALTSEV_MODE;
+#define PARAMDOC_BSE_MALTSEV_FALLBACK "maltsev_fallback is the fallback fraction for partial fallback in the Maltsev+2025 prescription ([0,1], or -1 for the Ugolini+25 relation); only for remnantflag=6."
+/**
+* @brief maltsev_fallback is the fallback fraction for partial fallback in the Maltsev+2025 prescription ([0,1], or -1 for the Ugolini+25 relation); only for remnantflag=6.
+*/
+	int BSE_MALTSEV_FALLBACK;
+#define PARAMDOC_BSE_MALTSEV_PF_PROB "maltsev_pf_prob is the probability that partial fallback forms a BH in the Maltsev+2025 prescription; only for remnantflag=6."
+/**
+* @brief maltsev_pf_prob is the probability that partial fallback forms a BH in the Maltsev+2025 prescription; only for remnantflag=6.
+*/
+	int BSE_MALTSEV_PF_PROB;
+#define PARAMDOC_BSE_FRYER_MASS_LIMIT "fryer_mass_limit limits the Fryer+2012 remnant mass to the total mass (0) or to the core mass (1) at core collapse; for remnantflag=3,4."
+/**
+* @brief fryer_mass_limit limits the Fryer+2012 remnant mass to the total mass (0) or to the core mass (1) at core collapse; for remnantflag=3,4.
+*/
+	int BSE_FRYER_MASS_LIMIT;
+#define PARAMDOC_BSE_FRYER_FMIX "fryer_fmix is the mixing fraction of the Fryer+2022 remnant mass model; only for remnantflag=7."
+/**
+* @brief fryer_fmix is the mixing fraction of the Fryer+2022 remnant mass model; only for remnantflag=7.
+*/
+	int BSE_FRYER_FMIX;
+#define PARAMDOC_BSE_FRYER_MCRIT_NSBH "fryer_mcrit_nsbh is the critical core mass (Msun) between NSs and BHs in the Fryer+2022 model; only for remnantflag=7."
+/**
+* @brief fryer_mcrit_nsbh is the critical core mass (Msun) between NSs and BHs in the Fryer+2022 model; only for remnantflag=7.
+*/
+	int BSE_FRYER_MCRIT_NSBH;
+#define PARAMDOC_BSE_PPI_CO_SHIFT "ppi_co_shift shifts the CO core mass thresholds of (pulsational) pair instability; only for pisn=-4."
+/**
+* @brief ppi_co_shift shifts the CO core mass thresholds of (pulsational) pair instability; only for pisn=-4.
+*/
+	int BSE_PPI_CO_SHIFT;
+#define PARAMDOC_BSE_PPI_EXTRA_ML "ppi_extra_ml is extra mass loss (Msun) for stars that undergo pulsational pair instability; only for pisn=-4."
+/**
+* @brief ppi_extra_ml is extra mass loss (Msun) for stars that undergo pulsational pair instability; only for pisn=-4.
+*/
+	int BSE_PPI_EXTRA_ML;
+#define PARAMDOC_BSE_MM_MU_NS "mm_mu_ns is the NS kick scaling prefactor of the Mandel & Mueller 2020 kick prescription; only for kickflag=6."
+/**
+* @brief mm_mu_ns is the NS kick scaling prefactor of the Mandel & Mueller 2020 kick prescription; only for kickflag=6.
+*/
+	int BSE_MM_MU_NS;
+#define PARAMDOC_BSE_MM_MU_BH "mm_mu_bh is the BH kick scaling prefactor of the Mandel & Mueller 2020 kick prescription; only for kickflag=6."
+/**
+* @brief mm_mu_bh is the BH kick scaling prefactor of the Mandel & Mueller 2020 kick prescription; only for kickflag=6.
+*/
+	int BSE_MM_MU_BH;
+#define PARAMDOC_BSE_SMT_PERIASTRON_CHECK "smt_periastron_check checks for contact at periastron during stable mass transfer (0=no, 1=yes)."
+/**
+* @brief smt_periastron_check checks for contact at periastron during stable mass transfer (0=no, 1=yes).
+*/
+	int BSE_SMT_PERIASTRON_CHECK;
 #define PARAMDOC_BSE_XI "neta > 0 turns wind mass-loss on, is also the Reimers mass-loss coefficent (neta*4x10^-13: 0.5 normally)."
 /**
  * * @brief neta > 0 turns wind mass-loss on, is also the Reimers mass-loss coefficent (neta*4x10^-13: 0.5 normally).
@@ -1222,9 +1277,9 @@ typedef struct{
  * * @brief neta > 0 turns wind mass-loss on, is also the Reimers mass-loss coefficent (neta*4x10^-13: 0.5 normally).
  * */
         int BSE_ACC2;
-#define PARAMDOC_BSE_PISN "PISN turns on pair-instability SN and pulsations ala Belczynski+2016 or Spera+Mapelli 2017 (0=off, 1=Belczynski, 2=SM)"
+#define PARAMDOC_BSE_PISN "pisn allows for (pulsational) pair instability supernovae and sets either the model to use or the maximum mass of the remnant (0=off, -1=Spera & Mapelli 2017, -2=fit to Marchant+2018, -3=fit to Woosley 2019, -4=Renzo+2022 with adjustable parameters from Hendriks+2023, -5=Belczynski 'weak' PISN pulsations, positive values=maximum mass of the remnant)."
 /**
-* @brief PISN flag turns ou pair-instability SN and pulsations for massive stars.
+* @brief pisn allows for (pulsational) pair instability supernovae and sets either the model to use or the maximum mass of the remnant (0=off, -1=Spera & Mapelli 2017, -2=fit to Marchant+2018, -3=fit to Woosley 2019, -4=Renzo+2022 with adjustable parameters from Hendriks+2023, -5=Belczynski 'weak' PISN pulsations, positive values=maximum mass of the remnant).
 */
 	int BSE_PISN;
 #define PARAMDOC_BSE_ECSN "ECSN turns on electron capture supernova, 1 is on, 0 is off" 
@@ -1287,6 +1342,11 @@ typedef struct{
 *   * * @brief acc_lim = 0 is standard BSE limits, acc_lim=-1 is same as 0 but 1*thermal instaead of 10, acc_lim=-2 assumes 10*tkh for all fusing stars, acc_lim=-3 assumes 1*tkh for all fusing stars, acc_lim > 0 applies an overall fraction of donor mass loss as the accretion limit. 
 *   * */
         int BSE_ACC_LIM;
+#define PARAMDOC_BSE_SMT_Q "smt_q is the donor-to-accretor mass ratio at and above which Roche-lobe overflow is forced to be stable and fully non-conservative, with the lost mass carrying the specific angular momentum of the donor (Olejak+25); -1 turns this off."
+/**
+*   * * @brief smt_q >= 0 forces stable, non-conservative mass transfer for Mdon/Macc >= smt_q (Olejak+25); smt_q = -1 turns this off. Not yet supported in CMC.
+*   * */
+        int BSE_SMT_Q;
 #define PARAMDOC_BSE_SIGMA "sigma is the Maxwellian dispersion for SN kick speeds (265 km/s)."
 /**
  * * @brief sigma is the Maxwellian dispersion for SN kick speeds (265 km/s).
@@ -1394,9 +1454,9 @@ typedef struct{
 * @brief remnantflag = 0 gives the NS/BH mass distribution from default BSE; 1 uses the distribution of Belczynski et al. 2002, ApJ, 572, 407 (1), while 2, 3, and 4 give you the standard, 'rapid' and 'delayed' models of Fryer et al. 2012, ApJ, 749, 91
 */
         int BSE_GRFLAG;
-#define PARAMDOC_BSE_KICKFLAG "0 is default BSE, 1 is Belczynski 2002 Model, 2 is Belczynski 2008, 3 is Fryer 2012 'Rapid' SN, 4 is Fryer 2012 'Delayed' SN"
+#define PARAMDOC_BSE_KICKFLAG "kickflag sets the natal kick prescription (1=standard COSMIC, 2=Giacobbo & Mapelli 2020 Eq. 1, 3=Giacobbo & Mapelli 2020 Eq. 2, 4=Bray & Eldridge 2016, 5=as 1 with Disberg & Mandel 2025 for CCSN, 6=Mandel & Mueller 2020, 7=Janka 2017 as in Chattaraj et al. 2026, 8=Richards et al. 2023, 9=Shariat et al. 2026; -1 to -6=as 1 to 6 with the old Kiel & Hurley 2009 prescription for the orbit)."
 /**
-* @brief remnantflag = 0 gives the NS/BH mass distribution from default BSE; 1 uses the distribution of Belczynski et al. 2002, ApJ, 572, 407 (1), while 2, 3, and 4 give you the standard, 'rapid' and 'delayed' models of Fryer et al. 2012, ApJ, 749, 91
+* @brief kickflag sets the natal kick prescription (1=standard COSMIC, 2=Giacobbo & Mapelli 2020 Eq. 1, 3=Giacobbo & Mapelli 2020 Eq. 2, 4=Bray & Eldridge 2016, 5=as 1 with Disberg & Mandel 2025 for CCSN, 6=Mandel & Mueller 2020, 7=Janka 2017 as in Chattaraj et al. 2026, 8=Richards et al. 2023, 9=Shariat et al. 2026; -1 to -6=as 1 to 6 with the old Kiel & Hurley 2009 prescription for the orbit).
 */
         int BSE_KICKFLAG;
 #define PARAMDOC_BSE_ZSUN "0 is default BSE, 1 is Belczynski 2002 Model, 2 is Belczynski 2008, 3 is Fryer 2012 'Rapid' SN, 4 is Fryer 2012 'Delayed' SN"
@@ -1409,9 +1469,9 @@ typedef struct{
 * @brief remnantflag = 0 gives the NS/BH mass distribution from default BSE; 1 uses the distribution of Belczynski et al. 2002, ApJ, 572, 407 (1), while 2, 3, and 4 give you the standard, 'rapid' and 'delayed' models of Fryer et al. 2012, ApJ, 749, 91
 */
         int BSE_REMBAR_MASSLOSS;
-#define PARAMDOC_BSE_REMNANTFLAG "0 is default BSE, 1 is Belczynski 2002 Model, 2 is Belczynski 2008, 3 is Fryer 2012 'Rapid' SN, 4 is Fryer 2012 'Delayed' SN"
+#define PARAMDOC_BSE_REMNANTFLAG "remnantflag sets the remnant mass prescription for NSs and BHs (0=Hurley+2000 (default BSE), 1=Belczynski+2002, 2=Belczynski+2008, 3=Fryer+2012 rapid, 4=Fryer+2012 delayed, 5=Mandel & Mueller 2020, 6=Maltsev+2025, 7=Fryer+2022)."
 /**
-* @brief remnantflag = 0 gives the NS/BH mass distribution from default BSE; 1 uses the distribution of Belczynski et al. 2002, ApJ, 572, 407 (1), while 2, 3, and 4 give you the standard, 'rapid' and 'delayed' models of Fryer et al. 2012, ApJ, 749, 91
+* @brief remnantflag sets the remnant mass prescription for NSs and BHs (0=Hurley+2000 (default BSE), 1=Belczynski+2002, 2=Belczynski+2008, 3=Fryer+2012 rapid, 4=Fryer+2012 delayed, 5=Mandel & Mueller 2020, 6=Maltsev+2025, 7=Fryer+2022).
 */
 	int BSE_REMNANTFLAG;
 #define PARAMDOC_BSE_MXNS "mxns is the maximum NS mass (1.8, remnantflag=0; 3.0, remnantflag=1)."
@@ -1936,7 +1996,7 @@ void stellar_evolution_init(void);
 void restart_stellar_evolution(void);
 void do_stellar_evolution(gsl_rng *rng);
 void write_stellar_data(void);
-void handle_bse_outcome(long k, long kb, double kick_info[19][2], double tphysf, int kprev0, int kprev1, double VKO[2]);
+long handle_bse_outcome(long k, long kb, double kick_info[19][2], double tphysf, int kprev0, int kprev1, double VKO[2]);
 void cp_binmemb_to_star(long k, int kbi, long knew);
 void cp_SEvars_to_newstar(long oldk, int kbi, long knew);
 void cp_m_to_newstar(long oldk, int kbi, long knew);
@@ -2043,7 +2103,7 @@ void calc_sigma_local(long k1, long p, long N_LIMIT, double *ave_local_mass, dou
 int remove_old_star(double time, long k);
 
 // Chris O'C -- generalized 3BBF
-void make_threebodybinary(double P_3bb, long k1, long k2, long k3, long form_binary, double eta_min, double eta_power, double ave_local_mass, double n_local, double sigma_local, double v1[4], double v2[4], double v3[4], double vrel12[4], double vrel3[4], double delta_E_running, gsl_rng *rng);
+void make_threebodybinary(double P_3bb, long k1, long k2, long k3, long form_binary, double eta_min, double eta_power, double ave_local_mass, double n_local, double sigma_local, double v1[4], double v2[4], double v3[4], double vrel12[4], double vrel3[4], gsl_rng *rng);
 void shuffle_three_masses(long sq, long *k1, long *k2, long *k3, gsl_rng *rng);
 double get_eta(double eta_min, double eta_power, long k1, long k2, long k3, double vrel12[4], double vrel3[4]);
 
