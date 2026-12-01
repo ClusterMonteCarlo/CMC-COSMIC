@@ -402,7 +402,34 @@ are skipped if they already interacted in 3bb loop!  */
 		
 		/* warn if something went wrong with the calculation of Dt */
 		if (P_enc >= 1.0) {
-			wprintf("P_enc = %g >= 1!\n", P_enc);
+			/* MASM: Making these error messages more informative. */
+			if (star[k].binind > 0 && star[kp].binind > 0) {
+				fprintf(stderr, "WARNING: P_enc = %g >= 1! tcount=%ld, TotalTime=%.18g,"
+					" type=BB, r_RVIR=%g, W=%g, n_local=%g,"
+					" m00_MSUN=%g, m01_MSUN=%g, a0_AU=%g,"
+					" m10_MSUN=%g, m11_MSUN=%g, a1_AU=%g\n",
+					P_enc, tcount, TotalTime,
+					rcm, W, n_local,
+					binary[star[k].binind].m1 * units.mstar / MSUN, binary[star[k].binind].m2 * units.mstar / MSUN,
+					binary[star[k].binind].a * units.l / AU,
+					binary[star[kp].binind].m1 * units.mstar / MSUN, binary[star[kp].binind].m2 * units.mstar / MSUN,
+					binary[star[kp].binind].a * units.l / AU);
+			} else if (star[k].binind > 0 || star[kp].binind > 0) {
+				fprintf(stderr, "WARNING: P_enc = %g >= 1! tcount=%ld, TotalTime=%.18g,"
+					" type=BS, r_RVIR=%g, W=%g, n_local=%g,"
+					" m0_MSUN=%g, m10_MSUN=%g, m11_MSUN=%g, a1_AU=%g\n",
+					P_enc, tcount, TotalTime,
+					rcm, W, n_local,
+					star_m[get_global_idx(ksin)] * units.mstar / MSUN,
+					binary[star[kbin].binind].m1 * units.mstar / MSUN, binary[star[kbin].binind].m2 * units.mstar / MSUN,
+					binary[star[kbin].binind].a * units.l / AU);
+			} else {
+				fprintf(stderr, "WARNING: P_enc = %g >= 1! tcount=%ld, TotalTime=%.18g,"
+					" type=SS, r_RVIR=%g, W=%g, n_local=%g, m0_MSUN=%g, m1_MSUN=%g\n",
+					P_enc, tcount, TotalTime,
+					rcm, W, n_local,
+					mass_k * units.mstar / MSUN, mass_kp * units.mstar / MSUN);
+			}
 		}
 
 		/* do encounter or two-body relaxation */
