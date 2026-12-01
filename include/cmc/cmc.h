@@ -1079,6 +1079,11 @@ typedef struct{
 * @brief A threshold value for the difference between apastron and periastron below which an orbit is considered to be circular. Currently this is only used for the period calculation in the loss-cone routine.
 */
         int CIRC_PERIOD_THRESHOLD;
+#define PARAMDOC_WRITE_THREEBB_DEBUG "Write out extra information about three-body binary formation for debugging purposes (0=off, 1=on)"
+/** 
+* @brief Write out extra information about three-body binary formation for debugging purposes (0=off, 1=on)
+*/
+		int WRITE_THREEBB_DEBUG;
 #define PARAMDOC_WRITE_STELLAR_INFO "Write out information about stellar evolution for each single and binary star, (0=off, 1=on)"
 /**
 * @brief Write out information about stellar evolution for each single and binary star, (0=off, 1=on)

@@ -434,6 +434,14 @@ OUTPUT OPTIONS
 
                                  **WRITE_EXTRA_CORE_INFO = 0**
 
+``WRITE_THREEBB_DEBUG``          Write out information about three-body binary formation for debugging purposes
+
+                                    ``0`` : Off
+
+                                    ``1`` : On
+
+                                 **WRITE_THREEBB_DEBUG = 0**
+
 
 ``WRITE_BH_INFO``                Write out information about BHs each timestep
 

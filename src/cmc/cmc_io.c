@@ -718,7 +718,9 @@ void PrintParaFileOutput(void)
         mpi_para_file_write(mpi_threebbfile_wrbuf, &mpi_threebbfile_len, &mpi_threebbfile_ofst_total, &mpi_threebbfile);
         mpi_para_file_write(mpi_threebbprobabilityfile_wrbuf, &mpi_threebbprobabilityfile_len, &mpi_threebbprobabilityfile_ofst_total, &mpi_threebbprobabilityfile);
         mpi_para_file_write(mpi_lightcollisionfile_wrbuf, &mpi_lightcollisionfile_len, &mpi_lightcollisionfile_ofst_total, &mpi_lightcollisionfile);
-        mpi_para_file_write(mpi_threebbdebugfile_wrbuf, &mpi_threebbdebugfile_len, &mpi_threebbdebugfile_ofst_total, &mpi_threebbdebugfile);
+		if (WRITE_THREEBB_DEBUG) {
+			mpi_para_file_write(mpi_threebbdebugfile_wrbuf, &mpi_threebbdebugfile_len, &mpi_threebbdebugfile_ofst_total, &mpi_threebbdebugfile);
+		}
     }
 }
 
@@ -1377,6 +1379,10 @@ if(myid==0) {
 				PRINT_PARSED(PARAMDOC_CIRC_PERIOD_THRESHOLD);
 				sscanf(values, "%lf", &CIRC_PERIOD_THRESHOLD);
 				parsed.CIRC_PERIOD_THRESHOLD = 1;
+			} else if (strcmp(parameter_name, "WRITE_THREEBB_DEBUG")==0) {
+				PRINT_PARSED(PARAMDOC_WRITE_THREEBB_DEBUG);
+				sscanf(values, "%i", &WRITE_THREEBB_DEBUG);
+				parsed.WRITE_THREEBB_DEBUG = 1;
 			} else if (strcmp(parameter_name, "WRITE_STELLAR_INFO")== 0) {
 				PRINT_PARSED(PARAMDOC_WRITE_STELLAR_INFO);
 				sscanf(values, "%i", &WRITE_STELLAR_INFO);
@@ -1779,6 +1785,7 @@ if(myid==0) {
     CHECK_PARSED(WRITE_BH_INFO, 0, PARAMDOC_WRITE_BH_INFO);
     CHECK_PARSED(WRITE_RWALK_INFO, 0, PARAMDOC_WRITE_RWALK_INFO);
     CHECK_PARSED(WRITE_EXTRA_CORE_INFO, 0, PARAMDOC_WRITE_EXTRA_CORE_INFO);
+	CHECK_PARSED(WRITE_THREEBB_DEBUG, 0, PARAMDOC_WRITE_THREEBB_DEBUG);
     CHECK_PARSED(WRITE_PULSAR_INFO, 0, PARAMDOC_WRITE_PULSAR_INFO);
     CHECK_PARSED(WRITE_MOREPULSAR_INFO, 0, PARAMDOC_WRITE_MOREPULSAR_INFO);
     CHECK_PARSED(WRITE_MORECOLL_INFO, 0, PARAMDOC_WRITE_MORECOLL_INFO);

@@ -513,11 +513,9 @@ void make_threebodybinary(double P_3bb, long k1, long k2, long k3, long form_bin
 {
     double PE_i, PE_f, KE_i, KE_f, KE_cmf_i, KE_cmf_f, delta_PE, delta_KE, delta_E, binary_cm;
 	double m1, m2, m3;
-//  double ms, mb;
 	double r1, r2, r3;
-	//double starrad1, starrad2;
 	double cm_vel[4], v1_cmf[4], v2_cmf[4], v3_cmf[4];
-	double eta, Eb, ecc_max, ecc, r_p, semi_major, roche1, roche2; // qb;
+	double eta, Eb, ecc_max, ecc, r_p, semi_major, roche1, roche2;
 	double vs_cmf[4], vb_cmf[4], vs[4], vb[4], angle3, angle4;
 	long j, knew;
     double Yp; //, mba, mbb, ms, rba, rbb, rs;
@@ -536,9 +534,6 @@ void make_threebodybinary(double P_3bb, long k1, long k2, long k3, long form_bin
     r1=star_r[get_global_idx(k1)];
     r2=star_r[get_global_idx(k2)];
     r3=star_r[get_global_idx(k3)];
-	//starrad1=star[k1].rad;
-	//starrad2=star[k2].rad;
-	//rad3=star[k3].rad;
 
 	// Initial energy
     PE_i = madhoc*(m1*star_phi[get_global_idx(k1)] + m2*star_phi[get_global_idx(k2)] + m3*star_phi[get_global_idx(k3)]);
@@ -687,16 +682,20 @@ void make_threebodybinary(double P_3bb, long k1, long k2, long k3, long form_bin
 		PE_f = madhoc*(star_m[get_global_idx(knew)]*star_phi[get_global_idx(knew)] + m3*star_phi[get_global_idx(k3)]);
 		KE_f = Eb + 0.5*madhoc*(star_m[get_global_idx(knew)] * sqr(vb[0]) + m3 * sqr(vs[0]));
 
-
 		// In the right units for comparing to the Energies computed in cmc_utils.c ComputeEnergy(), and plotted in quick_cluster_plot
 		delta_PE = (PE_f - PE_i);
 		delta_KE = (KE_f - KE_i);
 		delta_E = delta_KE + delta_PE;
 
-		parafprintf(threebbdebugfile, "%ld %ld %ld %ld %ld %ld %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g", k1, k2, k3, star[k1].id, star[k2].id, star[k3].id, r1, r2, r3, m1, m2, m3, v1[0], v1[1], v1[2], v1[3], v2[0], v2[1], v2[2], v2[3], v3[0], v3[1], v3[2], v3[3], v1_cmf[0], v1_cmf[1], v1_cmf[2], v1_cmf[3], v2_cmf[0], v2_cmf[1], v2_cmf[2], v2_cmf[3], v3_cmf[0], v3_cmf[1], v3_cmf[2], v3_cmf[3]);
-
-		parafprintf(threebbdebugfile, "%ld %ld %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g\n", knew, star[knew].id, star_r[get_global_idx(knew)], star_m[get_global_idx(knew)], vs_cmf[0], vs_cmf[1], vs_cmf[2], vs_cmf[3], vb_cmf[0], vb_cmf[1], vb_cmf[2], vb_cmf[3], vs[0], vs[1], vs[2], vs[3], vb[0], vb[1], vb[2], vb[3], ave_local_mass, n_local,sigma_local, eta, Eb, ecc, r_p, semi_major, PE_i, PE_f, KE_cmf_i, KE_cmf_f, KE_i, KE_f, delta_PE, delta_KE, delta_E);
-		//parafprintf(threebbdebugfile, "Internal Energies:  Eint1=%g  Eint2=%g  Eint_binary=%g\n", star[k1].Eint, star[k2].Eint, star[knew].Eint);
+		if (WRITE_THREEBB_DEBUG) {
+			parafprintf(threebbdebugfile, "%ld %ld %ld %ld %ld %ld %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g", k1, k2, k3, star[k1].id, star[k2].id, star[k3].id, r1, r2, r3, m1, m2, m3, v1[0], v1[1], v1[2], v1[3], v2[0], v2[1], v2[2], v2[3], v3[0], v3[1], v3[2], v3[3], v1_cmf[0], v1_cmf[1], v1_cmf[2], v1_cmf[3], v2_cmf[0], v2_cmf[1], v2_cmf[2], v2_cmf[3], v3_cmf[0], v3_cmf[1], v3_cmf[2], v3_cmf[3]);
+			parafprintf(threebbdebugfile, "%ld %ld %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g\n", knew, star[knew].id, star_r[get_global_idx(knew)], star_m[get_global_idx(knew)], vs_cmf[0], vs_cmf[1], vs_cmf[2], vs_cmf[3], vb_cmf[0], vb_cmf[1], vb_cmf[2], vb_cmf[3], vs[0], vs[1], vs[2], vs[3], vb[0], vb[1], vb[2], vb[3], ave_local_mass, n_local,sigma_local, eta, Eb, ecc, r_p, semi_major, PE_i, PE_f, KE_cmf_i, KE_cmf_f, KE_i, KE_f, delta_PE, delta_KE, delta_E);
+			//parafprintf(threebbdebugfile, "Internal Energies:  Eint1=%g  Eint2=%g  Eint_binary=%g\n", star[k1].Eint, star[k2].Eint, star[knew].Eint);
+			// DEBUG extra output
+			//parafprintf(threebbdebugfile, "Phi_f=%g  E_f-phi_f=%g\n", star[knew].phi + star[k3].phi, Eb + 0.5*madhoc*(m3*(sqr(star[k3].vr) + sqr(star[k3].vt)) + star[knew].m*(sqr(star[knew].vr) + sqr(star[knew].vt))));
+			//parafprintf(threebbdebugfile, "ms=%g  mb=%g  vs_r=%g  vs_t=%g  vb_r=%g  vb_t=%g\n\n\n", m3, star[knew].m, star[k3].vr, star[k3].vt, star[knew].vr, star[knew].vt);
+			//parafprintf(threebbdebugfile, "binary[star[knew].binind].inuse=%ld\n", binary[star[knew].binind].inuse);
+		}
 
 		// running total for simulation (global delta_E_3bb, per rank) - change in energy occuring during 3bb formation procedure
 		delta_E_3bb += delta_E;
@@ -714,19 +713,12 @@ void make_threebodybinary(double P_3bb, long k1, long k2, long k3, long form_bin
 		parafprintf(threebbfile, "%.16g %ld %ld %ld %ld %ld %ld %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %ld\n", TotalTime, k1, k2, k3, star[k1].id, star[k2].id, star[k3].id, m1*(units.m / clus.N_STAR / MSUN), m2*(units.m / clus.N_STAR / MSUN), m3*(units.m / clus.N_STAR / MSUN), ave_local_mass, n_local, sigma_local, eta, Eb, binary[star[knew].binind].e, binary[star[knew].binind].a * units.l / AU, r_p * units.l / AU, star_r[get_global_idx(knew)], r3, star[knew].vr, star[knew].vt, star[k3].vr, star[k3].vt, star_phi[get_global_idx(knew)], star_phi[get_global_idx(k3)], delta_PE, delta_KE, delta_E, delta_E_3bb, N3bbformed);
 		destroy_obj(k1);
 		destroy_obj(k2);
-	//	parafprintf(threebbfile, "KE_cmf_i=%g  eta=%g  Eb=%g\n", KE_cmf_i, eta, Eb);
-	//	parafprintf(threebbfile, "vs_cmf[0]=%g  vb_cmf[0]=%g  cm_vel[0]=%g\n", vs_cmf[0], vb_cmf[0], cm_vel[0]);
-	//	parafprintf(threebbfile, "new binary properties for object 'knew':  r=%g  vr=%g  vt=%g\n", star[knew].r, star[knew].vr, star[knew].vt);
+		//parafprintf(threebbfile, "KE_cmf_i=%g  eta=%g  Eb=%g\n", KE_cmf_i, eta, Eb);
+		//parafprintf(threebbfile, "vs_cmf[0]=%g  vb_cmf[0]=%g  cm_vel[0]=%g\n", vs_cmf[0], vb_cmf[0], cm_vel[0]);
+		//parafprintf(threebbfile, "new binary properties for object 'knew':  r=%g  vr=%g  vt=%g\n", star[knew].r, star[knew].vr, star[knew].vt);
 
-		// DEBUG extra output
-		//parafprintf(threebbdebugfile, "Phi_f=%g  E_f-phi_f=%g\n", star[knew].phi + star[k3].phi, Eb + 0.5*madhoc*(m3*(sqr(star[k3].vr) + sqr(star[k3].vt)) + star[knew].m*(sqr(star[knew].vr) + sqr(star[knew].vt))));
-
-		//parafprintf(threebbdebugfile, "ms=%g  mb=%g  vs_r=%g  vs_t=%g  vb_r=%g  vb_t=%g\n\n\n", m3, star[knew].m, star[k3].vr, star[k3].vt, star[knew].vr, star[knew].vt);
-		//parafprintf(threebbdebugfile, "binary[star[knew].binind].inuse=%ld\n", binary[star[knew].binind].inuse);
 		//parafprintf(threebbfile, "%g %ld %ld %ld %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g %g\n", TotalTime, k1, k2, k3, m1, m2, m3, eta, Eb, binary[star[knew].binind].e, binary[star[knew].binind].a * units.l / AU, r_p * units.l / AU, star[knew].r, star[knew].vr, star[knew].vt, star[knew].phi, r3, star[k3].vr, star[k3].vt, star[k3].phi, delta_PE, delta_E, delta_E_3bb);
-
-
-		}
+	}
 }
 
 /**
@@ -759,22 +751,18 @@ void calc_sigma_local(long k, long p, long N_LIMIT, double *ave_local_mass, doub
     Mv2ave = 0.0;
     Mave = 0.0;
     M2ave = 0.0;
-	//v2ave = 0.0;
-    for (si=simin; si<=simax; si++) {
+	for (si=simin; si<=simax; si++) {
         Mv2ave += star[si].m * madhoc * (sqr(star[si].vr) + sqr(star[si].vt));
         Mave += star[si].m * madhoc;
         M2ave += sqr(star[si].m * madhoc);
-		//v2ave += sqr(star[si].vr) + sqr(star[si].vt);
     }
     Mv2ave /= (double) (2 * p);
     Mave /= (double) (2 * p);
     M2ave /= (double) (2 * p);
-	//v2ave /= (double) (2 * p);
-
+	
     /* sigma is the 3D velocity dispersion */
     sigma = sqrt(Mv2ave/Mave);
-	//sigma = sqrt(v2ave);
-
+	
 	*sigma_local = sigma;
 	*ave_local_mass = Mave;
 }
@@ -1401,8 +1389,7 @@ void binint_log_obj(fb_obj_t *obj, fb_units_t fb_units, long k)
 			strncat(idstring1, dumstring, FB_MAX_STRING_LENGTH);
 		}
 		/* then print to log */
-		parafprintf(binintfile, "type=single m_MSUN=%g r_RSUN=%g Eint=%g id=%s ktype=%d\n", obj->m*fb_units.m/MSUN, obj->R*fb_units.l/RSUN, obj->Eint*fb_units.E, idstring1, obj->k_type);
-		//parafprintf(binintfile, "type=single m_MSUN=%g r_RSUN=%g Eint=%g id=%s ktype=%d\n", obj->m*units.m/MSUN, obj->R*units.l/RSUN, obj->Eint*units.E, idstring1, obj->k_type);
+		parafprintf(binintfile, "type=single m_MSUN=%g r_RSUN=%g Eint=%g id=%s ktype=%d\n", obj->m*fb_units.m/MSUN, obj->R*fb_units.l/RSUN, obj->Eint*fb_units.E, idstring1, obj->k_type);\
 	} else if (fb_n_hier(obj) == 2) {
 		/* first write id strings */
 		snprintf(idstring1, FB_MAX_STRING_LENGTH, "%ld", obj->obj[0]->id[0]);
@@ -1451,15 +1438,10 @@ void binint_log_obj(fb_obj_t *obj, fb_units_t fb_units, long k)
 			strncat(idstring3, dumstring, FB_MAX_STRING_LENGTH);
 		}
 		/* then print to log */
-		//parafprintf(binintfile, "type=triple min0=%g min1=%g mout=%g Rin0=%g Rin1=%g Rout=%g Eintin0=%g Eintin1=%g Eintout=%g idin1=%s idin2=%s idout=%s ain=%g aout=%g ein=%g eout=%g ktypein1=%d ktypein1=%d ktypeout=%d\n",
 		parafprintf(binintfile, "type=triple min0_MSUN=%g min1_MSUN=%g mout_MSUN=%g rin0_RSUN=%g rin1_RSUN=%g rout_RSUN=%g Eintin0=%g Eintin1=%g Eintout=%g idin0=%s idin1=%s idout=%s ain_AU=%g aout_AU=%g ein=%g eout=%g ktypein0=%d ktypein1=%d ktypeout=%d Lhat_in_x=%g Lhat_in_y=%g Lhat_in_z=%g Lhat_out_x=%g Lhat_out_y=%g Lhat_out_z=%g\n",	
       obj->obj[bid]->obj[0]->m*fb_units.m/MSUN, obj->obj[bid]->obj[1]->m*fb_units.m/MSUN, obj->obj[sid]->m*fb_units.m/MSUN,
 			obj->obj[bid]->obj[0]->R*fb_units.l/RSUN, obj->obj[bid]->obj[1]->R*fb_units.l/RSUN, obj->obj[sid]->R*fb_units.l/RSUN,
 			obj->obj[bid]->obj[0]->Eint*fb_units.E, obj->obj[bid]->obj[1]->Eint*fb_units.E, obj->obj[sid]->Eint*fb_units.E,
-		//parafprintf(binintfile, "type=triple min0_MSUN=%g min1_MSUN=%g mout_MSUN=%g rin0_RSUN=%g rin1_RSUN=%g rout_RSUN=%g Eintin0=%g Eintin1=%g Eintout=%g idin0=%s idin1=%s idout=%s ain_AU=%g aout_AU=%g ein=%g eout=%g ktypein0=%d ktypein1=%d ktypeout=%d Lhat_in_x=%g Lhat_in_y=%g Lhat_in_z=%g Lhat_out_x=%g Lhat_out_y=%g Lhat_out_z=%g\n",
-		//	obj->obj[bid]->obj[0]->m*units.m/MSUN, obj->obj[bid]->obj[1]->m*units.m/MSUN, obj->obj[sid]->m*units.m/MSUN,
-		//	obj->obj[bid]->obj[0]->R*units.l/RSUN, obj->obj[bid]->obj[1]->R*units.l/RSUN, obj->obj[sid]->R*units.l/RSUN,
-		//	obj->obj[bid]->obj[0]->Eint*units.E, obj->obj[bid]->obj[1]->Eint*units.E, obj->obj[sid]->Eint*units.E,
 			idstring1, idstring2, idstring3, 
 			obj->obj[bid]->a*fb_units.l/AU, obj->a*fb_units.l/AU,
 			obj->obj[bid]->e, obj->e,
@@ -1963,8 +1945,6 @@ void binint_do(long k, long kp, double rperi, double w[4], double W, double rcm,
 						nmerged++;
 					}
 					set_star_EJ(knew);
-					
-					//star[knew].id = star_get_id_new();
 
 					if(kick_info[6][0]!=0.0){
 						VK0 = sqrt(sqr(kick_info[6][0])+sqr(kick_info[7][0])+sqr(kick_info[8][0]));
@@ -2066,7 +2046,6 @@ void binint_do(long k, long kp, double rperi, double w[4], double W, double rcm,
 					cp_starSEvars_to_binmember(tempstar, star[knew].binind, 0);
 					cp_starmass_to_binmember(tempstar, star[knew].binind, 0);
 
-					//binary[star[knew].binind].id1 = star_get_id_new();
 					binary[star[knew].binind].id1 = tempstar.id;
 
                                         if(kick_info[6][0]!=0.0){
@@ -2156,7 +2135,6 @@ void binint_do(long k, long kp, double rperi, double w[4], double W, double rcm,
 					cp_starSEvars_to_binmember(tempstar, star[knew].binind, 1);
 					cp_starmass_to_binmember(tempstar, star[knew].binind, 1);
 
-					//binary[star[knew].binind].id2 = star_get_id_new();
 					binary[star[knew].binind].id2 = tempstar.id;
 
                     if(kick_info[6][0]!=0.0){
