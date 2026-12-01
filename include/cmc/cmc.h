@@ -682,6 +682,12 @@ typedef struct{
 * @brief minimum hardness for newly formed three-body binaries
 */
 	int MIN_BINARY_HARDNESS;
+#define PARAMDOC_MAX_BINARY_ECC "maximum eccentricity of a newly formed three-body binary (default is 1.0)"
+/**
+* @brief maxmimum eccentricity of a newly formed three-body binary (default is 1.0).
+* N.B. overwritten by the new binary's Roche limit if applicable
+*/
+    double MAX_BINARY_ECC;
 #define PARAMDOC_BINARY_DISTANCE_BREAKING "What fraction of the local interparticle seperation do binaries have to be apart to be broken up (default is 0.1)"
 /**
 * @brief Fraction of the local interparticule seperation to disrupt binaries (default is 0.1)

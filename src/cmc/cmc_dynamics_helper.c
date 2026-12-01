@@ -577,7 +577,8 @@ void make_threebodybinary(double P_3bb, long k1, long k2, long k3, long form_bin
 	// calculate Roche lobe radii (Eggleton 1983) -- added by Chris O'C, Sept 2026
 	roche1 = ((0.6 * pow(m2/m1, -2./3.) + log(1.+pow(m2/m1, -1./3.))) / (0.49 * pow(m2/m1, -2./3.))) * star[k1].rad;
 	roche2 = ((0.6 * pow(m2/m1, 2./3.) + log(1.+pow(m2/m1, 1./3.))) / (0.49 * pow(m2/m1, 2./3.))) * star[k2].rad;
-	ecc_max = 1. - 2*(roche1+roche2)/semi_major; // prevent interacting binaries from 3BBF;
+    ecc_max = 1. - 2*(roche1+roche2)/semi_major; // prevent interacting binaries from 3BBF;
+    ecc_max = (ecc_max > MAX_BINARY_ECC) ? MAX_BINARY_ECC : ecc_max; // impose a hard cap by hand, if desired
 	if (ecc_max < 0.) {
 		ecc_max = 0.;
 	}

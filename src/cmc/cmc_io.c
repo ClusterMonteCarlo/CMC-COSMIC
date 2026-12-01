@@ -992,7 +992,11 @@ if(myid==0) {
 				PRINT_PARSED(PARAMDOC_MIN_BINARY_HARDNESS);
 				sscanf(values, "%lf", &MIN_BINARY_HARDNESS);
 				parsed.MIN_BINARY_HARDNESS = 1;
-			} else if ((strcmp(parameter_name, "ONLY_FORM_CO_THREEBODYBINARIES") == 0) || (strcmp(parameter_name, "ONLY_FORM_BH_THREEBODYBINARIES") == 0)) {
+			} else if (strcmp(parameter_name, "MAX_BINARY_ECC") == 0) {
+                PRINT_PARSED(PARAMDOC_MAX_BINARY_ECC);
+                sscanf(values, "%lf", &MAX_BINARY_ECC);
+                parsed.MAX_BINARY_ECC = 1;
+            } else if ((strcmp(parameter_name, "ONLY_FORM_CO_THREEBODYBINARIES") == 0) || (strcmp(parameter_name, "ONLY_FORM_BH_THREEBODYBINARIES") == 0)) {
 				PRINT_PARSED(PARAMDOC_ONLY_FORM_CO_THREEBODYBINARIES);
 				sscanf(values, "%d", &ONLY_FORM_CO_THREEBODYBINARIES);
 				if ((ONLY_FORM_CO_THREEBODYBINARIES < 0) || (ONLY_FORM_CO_THREEBODYBINARIES > 2)) {
@@ -1755,6 +1759,7 @@ if(myid==0) {
 	CHECK_PARSED(THREEBODYBINARIES, 0, PARAMDOC_THREEBODYBINARIES);
 	CHECK_PARSED(MIN_BINARY_HARDNESS, 1.0, PARAMDOC_MIN_BINARY_HARDNESS);
 	// Chris O'C - new parameter to adjust the hardness distribution for 3BBF
+    CHECK_PARSED(MAX_BINARY_ECC, 1.0, PARAMDOC_MAX_BINARY_ECC);
 	CHECK_PARSED(BINARY_HARDNESS_POWER, -5.5, PARAMDOC_BINARY_HARDNESS_POWER);
 	CHECK_PARSED(ONLY_FORM_CO_THREEBODYBINARIES, 1, PARAMDOC_ONLY_FORM_CO_THREEBODYBINARIES);
 	// default - 1: three-body binary formation only allowed for black holes
