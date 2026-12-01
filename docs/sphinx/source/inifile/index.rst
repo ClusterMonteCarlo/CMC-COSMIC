@@ -189,6 +189,10 @@ DYNAMICS FLAGS
 
                                     **MIN_BINARY_HARDNESS = 1**
 
+``MAX_BINARY_ECC``                  Maximum eccentricity of a newly formed three-body binary (default is 1.0). N.B. Can be overridden by the automatic Roche limit check within make_threebodybinary() routine. Also bounded from below by 0, to prevent negative eccentricities.
+
+                                    **MAX_BINARY_ECC = 1.0**
+
 
 ``BINARY_BREAKING_MIN``             whether to use 10% of the interparticle seperation (0, default) or MIN_BINARY_HARDNESS (1) as the criterion for breaking wide binaries
 
@@ -429,6 +433,14 @@ OUTPUT OPTIONS
                                     ``1`` : On
 
                                  **WRITE_EXTRA_CORE_INFO = 0**
+
+``WRITE_THREEBB_DEBUG``          Write out information about three-body binary formation for debugging purposes
+
+                                    ``0`` : Off
+
+                                    ``1`` : On
+
+                                 **WRITE_THREEBB_DEBUG = 0**
 
 
 ``WRITE_BH_INFO``                Write out information about BHs each timestep
