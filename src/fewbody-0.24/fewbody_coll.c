@@ -255,10 +255,12 @@ void fb_merge(fb_obj_t *obj1, fb_obj_t *obj2, int nstarinit, double f_exp, fb_un
 		for (i=0; i<3; i++) {
 			vrel[i] = obj1->v[i] - obj2->v[i];
 		}
-		/* the z-vector is the unit vector pointing in the direction of the angular momentum */
+		/* the z-vector is the unit vector along the merging pair's orbital angular momentum L (not tmpobj.Lint,
+		   which also contains the Lint bookkeeping of earlier collisions and so is tilted for repeat mergers);
+		   the remnant-kick fits (Gerosa & Kesden 2016) are defined in this frame */
 		for (i=0; i<3; i++) {
 			y[i] = vrel[i]/fb_mod(vrel);
-			z[i] = tmpobj.Lint[i]/fb_mod(tmpobj.Lint);
+			z[i] = L[i]/fb_mod(L);
 		}
 		/* x equals y cross z */
 		fb_cross(y, z, x);
@@ -347,7 +349,13 @@ void fb_merge(fb_obj_t *obj1, fb_obj_t *obj2, int nstarinit, double f_exp, fb_un
  * (dimmensionless Kerr parameter).
  *
  * Returns the mass fraction (i.e. M_final/M_initial), the final spin
- * (dimmensionless), and the recoil kick (in km/s)*/ 
+ * (dimmensionless), and the recoil kick (in km/s): v_perp is the magnitude of the
+ * component in the orbital plane, v_para the (signed) component along the orbital
+ * angular momentum L.
+ *
+ * Follows Gerosa & Kesden 2016 (PRD 93, 124066; GK16) Eqs. 36-47: remnant mass from
+ * Barausse, Morozova & Rezzolla 2012, final spin from Barausse & Rezzolla 2009 (BR09),
+ * recoil kick from the fits collected there. The spin orientations are drawn at random.*/ 
 void fb_bh_merger(double m1, double m2, double a1, double a2, 
 				  double *mass_frac, double *afinal, 
 				  double *v_para, double *v_perp, struct rng_t113_state *curr_st)
@@ -388,9 +396,11 @@ void fb_bh_merger(double m1, double m2, double a1, double a2,
 
     /*Compute the approprite mass-weighted spin combinations and their
 	 * projections parallel and perpendicular to L*/
-    delta_x = (q*chi2*sin(theta2)*cos(phi2) - chi1*sin(theta1)*cos(phi1)) /(1+q);
-    delta_y = (q*chi2*sin(theta2)*sin(phi2) - chi1*sin(theta1)*sin(phi1)) /(1+q);
-    delta_z = (q*chi2*cos(theta2) - chi1*cos(theta1)) /(1+q);
+    /* Delta = (chi1 S1hat - q chi2 S2hat)/(1+q), GK16 Eq. 36 (the opposite sign was used before,
+     * which flipped Delta_par in the kick) */
+    delta_x = (chi1*sin(theta1)*cos(phi1) - q*chi2*sin(theta2)*cos(phi2)) /(1+q);
+    delta_y = (chi1*sin(theta1)*sin(phi1) - q*chi2*sin(theta2)*sin(phi2)) /(1+q);
+    delta_z = (chi1*cos(theta1) - q*chi2*cos(theta2)) /(1+q);
                
     chi_x = (q*q*chi2*sin(theta2)*cos(phi2) + chi1*sin(theta1)*cos(phi1)) /pow(1+q,2);
     chi_y = (q*q*chi2*sin(theta2)*sin(phi2) + chi1*sin(theta1)*sin(phi1)) /pow(1+q,2);
@@ -405,7 +415,7 @@ void fb_bh_merger(double m1, double m2, double a1, double a2,
 	 * with that spin*/
 	z1 = 1 + pow(1-chi_par*chi_par,0.3333333333)*(pow(1+chi_par,0.3333333333)+pow(1-chi_par,0.3333333333));
 	z2 = sqrt(3*chi_par*chi_par + z1*z1);
-	rISCO = 3 + z2 - copysignf(sqrt((3-z1)*(3+z1+2*z2)),chi_par);
+	rISCO = 3 + z2 - copysign(sqrt((3-z1)*(3+z1+2*z2)),chi_par);
 	eISCO = sqrt(1 - 2. / 3. / rISCO);
 
 	/*The final remnant mass is, based on the extrapolation between equal-mass
@@ -413,9 +423,10 @@ void fb_bh_merger(double m1, double m2, double a1, double a2,
 	*mass_frac = 1 - eta*(1-4*eta)*(1-eISCO) - 16*eta*eta*(0.04827 + 4*0.01707*chi_par*(chi_par + 1));
 	/*The final spin is taken from Barausse et al. Apj, 704, L40 (2009)
 	 * Note that I've assumed L-hat lies along the Z-axis*/
-	lil_L = 3.464102 - 3.51712*eta + 2.5763*eta*eta - 0.1229*pow(1+q,4.)*(chi_par*chi_par + chi_perp*chi_perp)
+	lil_L = 2.0*sqrt(3.0) - 3.51712*eta + 2.5763*eta*eta - 0.1229*pow(1+q,4.)*(chi_par*chi_par + chi_perp*chi_perp)
 	          / pow(1+q*q,2.) + (0.4537*eta - 2.8904 + 2)*pow(1+q,2)*chi_par / (1+q*q);
-	*afinal = FB_MIN(1.,fabs(((q*q*chi2*cos(theta2) + chi1*cos(theta1))/pow(1+q,2)) + q * lil_L / pow(1+q,2.)));
+	/* |chi_tilde + q/(1+q)^2 ell Lhat| (GK16 Eq. 42), including the in-plane spin components chi_perp */
+	*afinal = FB_MIN(1., sqrt(pow(chi_par + q * lil_L / pow(1+q,2.), 2.) + chi_perp*chi_perp));
 
 	/*Then compute velocity of the recoil kick, both from the assymetric mass
 	 * ratio and the misalignment of the spins.  These fits to NR simulations
@@ -433,6 +444,8 @@ void fb_bh_merger(double m1, double m2, double a1, double a2,
 	vs_perp = 6.9e3 * eta*eta * delta_par;
 	vs_par = 16.*eta*eta *(delta_perp *(3677.76 + 2*2481.21*chi_par + 4*1792.45*chi_par*chi_par + 
 	         8*1506.52*pow(chi_par,3.)) + 2.*chi_perp*delta_par*(1140. + 2*2481.*chi_par))*cos(Theta);
-	*v_para = sqrt(vs_par*vs_par);
-	*v_perp = sqrt(vm*vm - 2*vm*vs_perp*0.81915 + vs_perp*vs_perp);
+	/* GK16 Eq. 44: the kick along L keeps its sign (cos(Theta) with Theta uniform in [0, pi]); the in-plane
+	 * kick combines the mass-ratio and spin terms at an angle zeta = 145 degrees (cos(zeta) = -0.81915) */
+	*v_para = vs_par;
+	*v_perp = sqrt(vm*vm + 2*vm*vs_perp*cos(145.0*FB_CONST_PI/180.0) + vs_perp*vs_perp);
 }
