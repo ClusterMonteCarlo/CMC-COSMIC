@@ -22,6 +22,11 @@
 #include "cuda/cmc_cuda.h"
 #endif
 
+/*
+ * Counter which goes down on every timestep and when it gets to 0
+ * the presence of the file CMC_STOP is being checked.
+ */
+int CMC_STOP_COUNTER = -1;
 
 /**
 * @brief The main function.
