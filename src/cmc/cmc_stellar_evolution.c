@@ -920,8 +920,8 @@ long handle_bse_outcome(long k, long kb, double kick_info[19][2], double tphysf,
   int j, jj;
   long knew=0, knewp=0, convert;
   double dtp;
-  double knew_vtx = 0.0, knew_vty = 0.0, knew_vtz;
-  double knewp_vtx = 0.0, knewp_vty = 0.0, knewp_vtz;
+  double knew_vtx = 0.0, knew_vty = 0.0, knew_vtz = 0.0;
+  double knewp_vtx = 0.0, knewp_vty = 0.0, knewp_vtz = 0.0;
   
   VKO[0] = 0.0;
   VKO[1] = 0.0;
